@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Language Translate — Free Online Translator & AI Mode</title>
+  <meta name="description" content="All Language Translate: Auto-Detect সহ বাংলা, ইংরেজি, আরবি, হিন্দি, উর্দু ও পৃথিবীর সব ভাষার ফ্রি অনুবাদ, AI Mode ব্যাখ্যা, ভয়েস ও FAQ।" />
+  <meta name="keywords" content="All Language Translate, Bangla to English, Arabic to Bangla, free online translator, AI translate, ছাত্র-ছাত্রী অনুবাদ" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #f5f7fb; --card: #ffffff; --text: #0f172a;
+      --muted: #475569; --line: #dbe2ea; --primary: #1d4ed8; --primary-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Noto Sans Bengali", Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 18px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; background: var(--card); border: 1px solid var(--line);
+      border-radius: 16px; padding: 14px 18px; margin-bottom: 16px;
+    }
+    .brand { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .badge { font-size: 12px; background: var(--primary-soft); color: var(--primary); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+    .panel {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 18px; padding: 16px; box-shadow: 0 6px 24px rgba(15,23,42,0.04);
+    }
+    .toolbar { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 8px; align-items: center; margin-bottom: 12px; }
+    select, button, textarea { font: inherit; border-radius: 12px; border: 1px solid var(--line); }
+    select { padding: 10px; background: #fff; color: var(--text); }
+    button { padding: 10px 14px; background: #fff; color: var(--text); cursor: pointer; font-weight: 600; }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.active { background: var(--primary-soft); color: var(--primary); border-color: #93c5fd; }
+    .boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    textarea { width: 100%; min-height: 185px; padding: 14px; resize: vertical; }
+    .out-box { min-height: 185px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; white-space: pre-wrap; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; }
+    .left-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ai-box { margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--primary-soft); border: 1px solid #bfdbfe; display: none; }
+    .ai-box.show { display: block; }
+    .history-box { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .history-item { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .history-item:last-child { border-bottom: none; }
+    .ad-slot {
+      margin-top: 18px; padding: 14px; text-align: center; border: 1px dashed #94a3b8;
+      border-radius: 14px; color: var(--muted); font-size: 13px; background: #fff;
+    }
+    .faq-item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; }
+    .faq-item p { margin: 0; color: var(--muted); font-size: 14px; }
+    footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 24px; padding-bottom: 12px; }
+    @media (max-width: 760px) {
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .boxes { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "All Language Translate",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "description": "Free online translator supporting Auto-Detect, Bangla, English, Arabic, Hindi, Urdu, and AI Mode explanations."
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">All Language Translate</div>
+        <div style="font-size:13px;color:var(--muted)">ছাত্র-ছাত্রী ও সাধারণ মানুষের জন্য সহজ অনুবাদ + AI Mode</div>
+      </div>
+      <span class="badge">Auto-Detect Ready</span>
+    </header>
+
+    <main class="panel">
+      <div class="toolbar">
+        <select id="srcLang">
+          <option value="auto" selected>Auto-Detect (সব ভাষা)</option>
+          <option value="bn">Bangla (বাংলা)</option>
+          <option value="en">English</option>
+          <option value="ar">Arabic (العربية)</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="ur">Urdu (اردو)</option>
+          <option value="ja">Japanese (日本語)</option>
+          <option value="ko">Korean (한국어)</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+        </select>
+
+        <button type="button" id="swapBtn" title="ভাষা বদলান">⇄</button>
+
+        <select id="tgtLang">
+          <option value="en" selected>English</option>
+          <option value="bn">Bangla (বাংলা)</option>
+          <option value="ar">Arabic (العربية)</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="ur">Urdu (اردو)</option>
+          <option value="ja">Japanese (日本語)</option>
+          <option value="ko">Korean (한국어)</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+        </select>
+
+        <select id="toneSelect">
+          <option value="casual">Tone: Casual</option>
+          <option value="formal">Tone: Formal</option>
+          <option value="student">Tone: Student-Friendly</option>
+        </select>
+      </div>
+
+      <div class="boxes">
+        <textarea id="inputText" placeholder="এখানে লেখা লিখুন বা পেস্ট করুন..."></textarea>
+        <div id="outputText" class="out-box">অনুবাদ এখানে দেখা যাবে...</div>
+      </div>
+
+      <div class="actions">
+        <div class="left-actions">
+          <button type="button" class="primary" id="translateBtn">Translate</button>
+          <button type="button" id="aiModeBtn">AI Mode</button>
+          <button type="button" id="speakBtn">🔊 শুনুন</button>
+          <button type="button" id="copyBtn">কপি</button>
+          <button type="button" id="clearBtn">মুছুন</button>
+        </div>
+        <span id="statusText" style="font-size:13px;color:var(--muted)">Ready</span>
+      </div>
+
+      <div id="aiBox" class="ai-box">
+        <strong>AI Mode ব্যাখ্যা:</strong>
+        <div id="aiContent" style="margin-top:6px;font-size:14px;"></div>
+      </div>
+    </main>
+
+    <div class="ad-slot">AdSense / Banner Slot (অ্যাপ্রুভালের পর এখানে বিজ্ঞাপন কোড বসাবেন)</div>
+
+    <section class="history-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-size:16px;margin:0;">সাম্প্রতিক অনুবাদ (History)</h2>
+        <button type="button" id="clearHistoryBtn" style="padding:5px 10px;font-size:12px;">সব মুছুন</button>
+      </div>
+      <div id="historyList" style="margin-top:8px;color:var(--muted);font-size:13px;">এখনো কোনো হিস্ট্রি নেই।</div>
+    </section>
+
+    <section style="margin-top:20px;">
+      <h2 style="font-size:18px;margin-bottom:10px;">সাধারণ প্রশ্নোত্তর (FAQ)</h2>
+      <div class="faq-item">
+        <h3>All Language Translate কীভাবে ব্যবহার করব?</h3>
+        <p>যেকোনো লেখা বসিয়ে ভাষা নির্বাচন করুন (অথবা Auto-Detect রাখুন) এবং Translate বাটনে ক্লিক করুন।</p>
+      </div>
+      <div class="faq-item">
+        <h3>AI Mode কী কাজে লাগে?</h3>
+        <p>AI Mode চালু করলে অনুবাদের পাশাপাশি নির্বাচিত টোন (Casual / Formal / Student-Friendly) অনুযায়ী সহজ ব্যাখ্যা ও টিপস পাওয়া যায়।</p>
+      </div>
+      <div class="faq-item">
+        <h3>এটি কি ফ্রি?</h3>
+        <p>হ্যাঁ, সাধারণ ব্যবহারের জন্য সম্পূর্ণ ফ্রি।</p>
+      </div>
+    </section>
+
+    <footer>© 2026 All Language Translate — All rights reserved.</footer>
+  </div>
+
+  <script>
+    const inputEl = document.getElementById("inputText");
+    const outputEl = document.getElementById("outputText");
+    const srcEl = document.getElementById("srcLang");
+    const tgtEl = document.getElementById("tgtLang");
+    const toneEl = document.getElementById("toneSelect");
+    const statusEl = document.getElementById("statusText");
+    const aiBox = document.getElementById("aiBox");
+    const aiContent = document.getElementById("aiContent");
+    const aiModeBtn = document.getElementById("aiModeBtn");
+    const historyList = document.getElementById("historyList");
+    const STORAGE_KEY = "all_lang_translate_history";
+    let aiModeOn = false;
+
+    function detectSimpleLang(text) {
+      if (/[\u0980-\u09FF]/.test(text)) return "bn";
+      if (/[\u0600-\u06FF]/.test(text)) return "ar";
+      if (/[\u0900-\u097F]/.test(text)) return "hi";
+      if (/[\u3040-\u30FF\u4E00-\u9FAF]/.test(text)) return "ja";
+      if (/[\uAC00-\uD7AF]/.test(text)) return "ko";
+      return "en";
+    }
+
+    function renderHistory() {
+      const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!items.length) {
+        historyList.innerHTML = "এখনো কোনো হিস্ট্রি নেই।";
+        return;
+      }
+      historyList.innerHTML = items.map(it =>
+        `<div class="history-item"><strong>${it.from} → ${it.to}:</strong> ${it.src} <em>= ${it.out}</em></div>`
+      ).join("");
+    }
+
+    function saveHistory(from, to, src, out) {
+      const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      items.unshift({ from, to, src, out });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 10)));
+      renderHistory();
+    }
+
+    async function translateText() {
+      const text = inputEl.value.trim();
+      if (!text) return;
+      const from = srcEl.value === "auto" ? detectSimpleLang(text) : srcEl.value;
+      const to = tgtEl.value;
+      if (from === to) {
+        outputEl.textContent = text;
+        statusEl.textContent = "একই ভাষা নির্বাচিত";
+        return;
+      }
+      statusEl.textContent = "অনুবাদ হচ্ছে...";
+      try {
+        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`);
+        const data = await res.json();
+        const translated = data?.responseData?.translatedText || "অনুবাদ পাওয়া যায়নি।";
+        outputEl.textContent = translated;
+        statusEl.textContent = `Done (${from} → ${to})`;
+        saveHistory(from, to, text, translated);
+        if (aiModeOn) {
+          aiContent.textContent = `টোন: ${toneEl.value} | মূল (${from}): "${text}" → অনুবাদ (${to}): "${translated}". টিপস: বাক্যটির প্রেক্ষাপট ও ক্রিয়ার কাল বুঝে ব্যবহার করুন।`;
+        }
+      } catch (e) {
+        outputEl.textContent = "নেটওয়ার্ক বা API সীমার কারণে অনুবাদ হয়নি।";
+        statusEl.textContent = "Offline / Error";
+      }
+    }
+
+    document.getElementById("translateBtn").addEventListener("click", translateText);
+    aiModeBtn.addEventListener("click", () => {
+      aiModeOn = !aiModeOn;
+      aiModeBtn.classList.toggle("active", aiModeOn);
+      aiBox.classList.toggle("show", aiModeOn);
+      if (aiModeOn && inputEl.value.trim()) translateText();
+    });
+    document.getElementById("swapBtn").addEventListener("click", () => {
+      if (srcEl.value === "auto") srcEl.value = "bn";
+      [srcEl.value, tgtEl.value] = [tgtEl.value, srcEl.value];
+      translateText();
+    });
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(outputEl.textContent || "");
+      statusEl.textContent = "কপি হয়েছে";
+    });
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      inputEl.value = ""; outputEl.textContent = "অনুবাদ এখানে দেখা যাবে..."; aiContent.textContent = ""; statusEl.textContent = "Cleared";
+    });
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY); renderHistory();
+    });
+    document.getElementById("speakBtn").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(outputEl.textContent || "");
+      const map = { bn: "bn-BD", en: "en-US", ar: "ar-SA", hi: "hi-IN", ur: "ur-PK", ja: "ja-JP", ko: "ko-KR", fr: "fr-FR", es: "es-ES" };
+      u.lang = map[tgtEl.value] || "en-US";
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    });
+    renderHistory();
+  </script>
+</body>
+</html>
