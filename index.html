@@ -1,3 +1,5 @@
+index.html
+১০০%
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -43,6 +45,8 @@
       --line: #dbe2ea;
       --primary: #1d4ed8;
       --primary-soft: #eff6ff;
+      --err: #b91c1c;
+      --err-soft: #fef2f2;
     }
     * { box-sizing: border-box; }
     body {
@@ -127,7 +131,18 @@
       color: #fff;
       border-color: var(--primary);
     }
-    .status { margin-left: auto; font-size: 13px; color: var(--muted); }
+    .status { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 600; }
+    .status.error { color: var(--err); }
+    .error-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--err-soft);
+      border: 1px solid #fecaca;
+      color: var(--err);
+      font-size: 13px;
+    }
     .ad-slot {
       border: 1px dashed #94a3b8;
       border-radius: 12px;
@@ -175,7 +190,16 @@
           <option value="de">German</option>
           <option value="ja">Japanese</option>
           <option value="ko">Korean</option>
-          <option value="zh">Chinese</option>
+          <option value="zh-CN">Chinese</option>
+          <option value="ru">Russian</option>
+          <option value="pt">Portuguese</option>
+          <option value="it">Italian</option>
+          <option value="tr">Turkish</option>
+          <option value="th">Thai</option>
+          <option value="vi">Vietnamese</option>
+          <option value="id">Indonesian</option>
+          <option value="ms">Malay</option>
+          <option value="fa">Persian (ফারসি)</option>
         </select>
 
         <button type="button" id="swapBtn" title="ভাষা বদলান">⇄</button>
@@ -191,7 +215,16 @@
           <option value="de">German</option>
           <option value="ja">Japanese</option>
           <option value="ko">Korean</option>
-          <option value="zh">Chinese</option>
+          <option value="zh-CN">Chinese</option>
+          <option value="ru">Russian</option>
+          <option value="pt">Portuguese</option>
+          <option value="it">Italian</option>
+          <option value="tr">Turkish</option>
+          <option value="th">Thai</option>
+          <option value="vi">Vietnamese</option>
+          <option value="id">Indonesian</option>
+          <option value="ms">Malay</option>
+          <option value="fa">Persian (ফারসি)</option>
         </select>
 
         <select id="toneSelect">
@@ -215,6 +248,7 @@
         <span class="status" id="statusText">Ready</span>
       </div>
 
+      <div id="errorBox" class="error-box"></div>
       <div id="aiNote" class="sub" style="margin-top:10px;"></div>
     </div>
 
@@ -243,6 +277,7 @@
     const sourceTextEl = document.getElementById("sourceText");
     const targetTextEl = document.getElementById("targetText");
     const statusTextEl = document.getElementById("statusText");
+    const errorBoxEl = document.getElementById("errorBox");
     const detectBadgeEl = document.getElementById("detectBadge");
     const aiNoteEl = document.getElementById("aiNote");
     const historyListEl = document.getElementById("historyList");
@@ -253,7 +288,7 @@
       if (/[\u0980-\u09FF]/.test(text)) return "bn";
       if (/[\u0600-\u06FF]/.test(text)) return "ar";
       if (/[\u0900-\u097F]/.test(text)) return "hi";
-      if (/[\u4E00-\u9FFF]/.test(text)) return "zh";
+      if (/[\u4E00-\u9FFF]/.test(text)) return "zh-CN";
       if (/[\u3040-\u30FF]/.test(text)) return "ja";
       if (/[\uAC00-\uD7AF]/.test(text)) return "ko";
       return "en";
@@ -273,30 +308,73 @@
       return clean;
     }
 
-    async function fetchMyMemory(text, from, to) {
-      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("MyMemory HTTP error");
-      const data = await res.json();
-      const translated = data?.responseData?.translatedText;
-      if (!translated || /MYMEMORY WARNING/i.test(translated)) {
-        throw new Error("MyMemory quota/empty");
+    function setError(summary, details = []) {
+      statusTextEl.textContent = "Failed";
+      statusTextEl.classList.add("error");
+      errorBoxEl.style.display = "block";
+      const detailText = details.length ? ` (${details.join(" | ")})` : "";
+      errorBoxEl.textContent = `${summary}${detailText}`;
+    }
+
+    function clearError() {
+      statusTextEl.classList.remove("error");
+      errorBoxEl.style.display = "none";
+      errorBoxEl.textContent = "";
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
       }
-      return translated;
     }
 
     async function fetchGoogleFree(text, from, to) {
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(from)}&tl=${encodeURIComponent(to)}&dt=t&q=${encodeURIComponent(text)}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("Google endpoint error");
+      const sl = from === "zh-CN" ? "zh-CN" : from;
+      const tl = to === "zh-CN" ? "zh-CN" : to;
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(text)}`;
+      const res = await fetchWithTimeout(url);
+      if (!res.ok) throw new Error(`Google HTTP ${res.status}`);
       const data = await res.json();
       const parts = Array.isArray(data?.[0]) ? data[0].map(item => item?.[0] || "").join("") : "";
-      if (!parts.trim()) throw new Error("Empty translation");
-      return parts;
+      if (!parts.trim()) throw new Error("Google empty response");
+      return { text: parts.trim(), provider: "Google GTX" };
+    }
+
+    async function fetchMyMemory(text, from, to) {
+      const src = from.split("-")[0];
+      const dst = to.split("-")[0];
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(src)}|${encodeURIComponent(dst)}`;
+      const res = await fetchWithTimeout(url);
+      if (!res.ok) throw new Error(`MyMemory HTTP ${res.status}`);
+      const data = await res.json();
+      const translated = (data?.responseData?.translatedText || "").trim();
+      if (!translated || /MYMEMORY WARNING|INVALID LANGUAGE PAIR/i.test(translated)) {
+        throw new Error(`MyMemory: ${translated || "empty"}`);
+      }
+      return { text: translated, provider: "MyMemory" };
+    }
+
+    async function fetchLingva(text, from, to) {
+      const src = from === "auto" ? "auto" : from.split("-")[0];
+      const dst = to === "zh-CN" ? "zh" : to.split("-")[0];
+      const url = `https://lingva.ml/api/v1/${encodeURIComponent(src)}/${encodeURIComponent(dst)}/${encodeURIComponent(text)}`;
+      const res = await fetchWithTimeout(url);
+      if (!res.ok) throw new Error(`Lingva HTTP ${res.status}`);
+      const data = await res.json();
+      const translated = (data?.translation || "").trim();
+      if (!translated) throw new Error("Lingva empty response");
+      return { text: translated, provider: "Lingva" };
     }
 
     async function runTranslate(isAiMode = false) {
       const text = sourceTextEl.value.trim();
+      clearError();
+      aiNoteEl.textContent = "";
+
       if (!text) {
         statusTextEl.textContent = "আগে কিছু লিখুন";
         return;
@@ -306,7 +384,7 @@
       const target = targetLangEl.value;
       detectBadgeEl.textContent = `Detected: ${detected.toUpperCase()}`;
 
-      if (detected === target) {
+      if (detected.split("-")[0] === target.split("-")[0]) {
         targetTextEl.value = text;
         statusTextEl.textContent = "একই ভাষা নির্বাচিত";
         return;
@@ -314,29 +392,46 @@
 
       statusTextEl.textContent = "Translating...";
       targetTextEl.value = "";
-      aiNoteEl.textContent = "";
 
-      try {
-        let translated = "";
+      const providers = [
+        () => fetchGoogleFree(text, detected, target),
+        () => fetchMyMemory(text, detected, target),
+        () => fetchLingva(text, detected, target)
+      ];
+
+      const failures = [];
+      for (const callProvider of providers) {
         try {
-          translated = await fetchMyMemory(text, detected, target);
-        } catch (_) {
-          translated = await fetchGoogleFree(text, detected, target);
+          const result = await callProvider();
+          const normalizedResult = result.text.trim();
+          const normalizedSource = text.trim();
+
+          if (!normalizedResult || normalizedResult === normalizedSource) {
+            failures.push(`${result.provider}: মূল লেখা অপরিবর্তিত`);
+            continue;
+          }
+
+          const finalText = applyTone(normalizedResult, toneEl.value, target);
+          targetTextEl.value = finalText;
+          statusTextEl.textContent = `Done (${detected} → ${target} via ${result.provider})`;
+
+          if (isAiMode) {
+            aiNoteEl.textContent = `AI Mode (${result.provider}): "${text}" এর ${toneEl.value} অনুবাদ (${detected} → ${target}) প্রস্তুত।`;
+          }
+
+          saveHistory(detected, target, text, finalText);
+          return;
+        } catch (err) {
+          const msg = err?.name === "AbortError" ? "Timeout" : (err?.message || "Failed to fetch");
+          failures.push(msg);
         }
-
-        const finalText = applyTone(translated, toneEl.value, target);
-        targetTextEl.value = finalText;
-        statusTextEl.textContent = `Done (${detected} → ${target})`;
-
-        if (isAiMode) {
-          aiNoteEl.textContent = `AI Mode: "${text}" এর ${toneEl.value} অনুবাদ (${detected} → ${target}) প্রস্তুত।`;
-        }
-
-        saveHistory(detected, target, text, finalText);
-      } catch (err) {
-        statusTextEl.textContent = "অনুবাদ সার্ভিসে সমস্যা হয়েছে — কিছুক্ষণ পর আবার চেষ্টা করুন";
-        targetTextEl.value = "";
       }
+
+      targetTextEl.value = "";
+      setError(
+        "সব অনুবাদ API ব্যর্থ হয়েছে (CORS, Rate Limit বা Network ব্লক থাকতে পারে)। মূল লেখা অনুবাদ হিসেবে দেখানো হয়নি।",
+        failures
+      );
     }
 
     function saveHistory(from, to, src, dst) {
@@ -402,6 +497,7 @@
       sourceTextEl.value = "";
       targetTextEl.value = "";
       aiNoteEl.textContent = "";
+      clearError();
       statusTextEl.textContent = "Cleared";
     });
 
@@ -414,3 +510,4 @@
   </script>
 </body>
 </html>
+index.html প্রদর্শিত হচ্ছে৷
