@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rubelhossain.github.io/all-language-translate/</loc>
+    <?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://rubelhossain-123.github.io/All-Language-Translate/</loc>
+    <priority>1.0</priority>
+  </url>
+</urlset>
     <priority>1.0</priority>
   </url>
 </urlset>
