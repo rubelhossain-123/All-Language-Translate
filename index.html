@@ -6,8 +6,8 @@ index.html
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>All Language Translate — Free Online Translator & AI Mode</title>
-  <meta name="description" content="All Language Translate: Auto-Detect সহ বাংলা, ইংরেজি, আরবি, হিন্দি, উর্দু ও পৃথিবীর সব ভাষার ফ্রি অনুবাদ, AI Mode ব্যাখ্যা, ভয়েস ও হিস্ট্রি।" />
-  <meta name="keywords" content="All Language Translate, Bangla to English, Arabic to Bangla, free online translator, AI translate, ছাত্র-ছাত্রী অনুবাদ" />
+  <meta name="description" content="All Language Translate: Auto-Detect সহ বাংলা, ইংরেজি, আরবি, হিন্দি, উর্দু ও পৃথিবীর সব ভাষার ফ্রি অনুবাদ, AI Mode ব্যাখ্যা, শব্দের অর্থ, উচ্চারণ, উদাহরণ বাক্য, ভয়েস ও হিস্ট্রি।" />
+  <meta name="keywords" content="All Language Translate, Bangla to English, Arabic to Bangla, free online translator, AI translate, Shorthand Jobpre, ছাত্র-ছাত্রী অনুবাদ" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://rubelhossain-123.github.io/All-Language-Translate/" />
 
@@ -25,14 +25,40 @@ index.html
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [{
-      "@type": "Question",
-      "name": "All Language Translate কি ফ্রি?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "হ্যাঁ, ছাত্র-ছাত্রী ও সাধারণ মানুষের ব্যবহারের জন্য এটি সম্পূর্ণ ফ্রি।"
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "All Language Translate কি ফ্রি?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "হ্যাঁ, ছাত্র-ছাত্রী ও সাধারণ মানুষের ব্যবহারের জন্য এটি সম্পূর্ণ ফ্রি।"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "AI Mode-এ কী কী অতিরিক্ত তথ্য পাওয়া যায়?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI Mode-এ অনুবাদের পাশাপাশি ভাষার ধরন, টোন, শব্দের অর্থ/ব্রেকডাউন, উচ্চারণ গাইড এবং একটি ছোট উদাহরণ বাক্য দেখানো হয়।"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "অনুবাদ হিস্ট্রি কি সার্ভারে সেভ হয়?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "না, সাম্প্রতিক অনুবাদগুলো শুধুমাত্র আপনার ব্রাউজারের localStorage-এ থাকে; আপনি চাইলে যেকোনো সময় মুছে ফেলতে পারেন।"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "অন্য প্রজেক্ট বা অ্যাপের সাথে কীভাবে যুক্ত রাখা হয়েছে?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "নিচের প্রজেক্ট ও হেল্প বারে Shorthand Jobpre Hub, Privacy Policy, Help ও Sitemap-এর লিংক রাখা হয়েছে (প্রয়োজনে নিজের Blogger/Store URL বসিয়ে নেওয়া যাবে)।"
+        }
       }
-    }]
+    ]
   }
   </script>
 
@@ -54,7 +80,7 @@ index.html
       font-family: system-ui, -apple-system, "Noto Sans Bengali", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
     .wrap { max-width: 1020px; margin: 0 auto; padding: 18px; }
     header {
@@ -143,6 +169,18 @@ index.html
       color: var(--err);
       font-size: 13px;
     }
+    .ai-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+    }
+    .ai-panel h4 { margin: 0 0 8px; color: var(--primary); font-size: 15px; }
+    .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px; }
+    .ai-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .ai-box strong { display: block; margin-bottom: 4px; color: var(--text); }
     .ad-slot {
       border: 1px dashed #94a3b8;
       border-radius: 12px;
@@ -160,8 +198,30 @@ index.html
     }
     .history-item:last-child { border-bottom: none; }
     .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .faq-item { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .faq-item:last-child { border-bottom: none; }
+    footer {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .footer-links a:hover { text-decoration: underline; }
     @media (max-width: 780px) {
-      .controls, .grid { grid-template-columns: 1fr; }
+      .controls, .grid, .ai-grid { grid-template-columns: 1fr; }
       .status { margin-left: 0; width: 100%; }
     }
   </style>
@@ -171,7 +231,7 @@ index.html
     <header>
       <div>
         <div class="brand">All Language Translate</div>
-        <div class="sub">ছাত্র-ছাত্রী ও সাধারণ মানুষের জন্য সহজ অনুবাদ + AI Mode</div>
+        <div class="sub">ছাত্র-ছাত্রী ও সাধারণ মানুষের জন্য সহজ অনুবাদ + Smart AI Mode</div>
       </div>
       <div class="badge" id="detectBadge">Auto-Detect Ready</div>
     </header>
@@ -250,6 +310,24 @@ index.html
 
       <div id="errorBox" class="error-box"></div>
       <div id="aiNote" class="sub" style="margin-top:10px;"></div>
+
+      <div id="aiPanel" class="ai-panel">
+        <h4>AI Mode বিশ্লেষণ</h4>
+        <div class="ai-grid">
+          <div class="ai-box">
+            <strong>শব্দের অর্থ / ব্রেকডাউন</strong>
+            <div id="aiMeaning">-</div>
+          </div>
+          <div class="ai-box">
+            <strong>উচ্চারণ গাইড</strong>
+            <div id="aiPronunciation">-</div>
+          </div>
+          <div class="ai-box" style="grid-column: 1 / -1;">
+            <strong>ছোট উদাহরণ বাক্য</strong>
+            <div id="aiExample">-</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="ad-slot">
@@ -266,11 +344,46 @@ index.html
 
     <div class="card">
       <h3 style="margin-top:0;">সাধারণ প্রশ্নোত্তর (FAQ)</h3>
-      <p><strong>প্রশ্ন:</strong> এটি কি ফ্রি?<br/><strong>উত্তর:</strong> হ্যাঁ, ব্রাউজার থেকেই সরাসরি অনুবাদ, ভয়েস ও হিস্ট্রি ব্যবহার করা যায়।</p>
+      <div class="faq-item">
+        <strong>প্রশ্ন:</strong> এটি কি ফ্রি?<br/>
+        <strong>উত্তর:</strong> হ্যাঁ, ব্রাউজার থেকেই সরাসরি অনুবাদ, AI Mode, ভয়েস ও হিস্ট্রি ব্যবহার করা যায়।
+      </div>
+      <div class="faq-item">
+        <strong>প্রশ্ন:</strong> AI Mode-এ কী কী অতিরিক্ত তথ্য পাওয়া যায়?<br/>
+        <strong>উত্তর:</strong> অনুবাদের পাশাপাশি শব্দের অর্থ/ব্রেকডাউন, উচ্চারণ গাইড এবং একটি ছোট উদাহরণ বাক্য দেখানো হয়।
+      </div>
+      <div class="faq-item">
+        <strong>প্রশ্ন:</strong> আমার অনুবাদ হিস্ট্রি কি সার্ভারে সেভ হয়?<br/>
+        <strong>উত্তর:</strong> না, হিস্ট্রি শুধু আপনার ব্রাউজারের <code>localStorage</code>-এ সংরক্ষিত থাকে; «সব মুছুন» চাপলেই মুছে যায়।
+      </div>
+      <div class="faq-item">
+        <strong>প্রশ্ন:</strong> অন্য প্রজেক্ট বা অ্যাপের লিংক কোথায় পাবো?<br/>
+        <strong>উত্তর:</strong> নিচের ফুটারে Shorthand Jobpre, Privacy Policy, Help ও Sitemap লিংক রাখা আছে।
+      </div>
     </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="https://rubelhossain-123.github.io/All-Language-Translate/" target="_blank" rel="noopener">Translator Home</a>
+        <a href="https://rubelhossain-123.github.io/All-Language-Translate/sitemap.xml" target="_blank" rel="noopener">Sitemap</a>
+        <a href="https://rubelhossain-123.github.io/All-Language-Translate/robots.txt" target="_blank" rel="noopener">robots.txt</a>
+        <a href="#shorthand-jobpre" id="jobpreLink">Shorthand Jobpre Hub</a>
+        <a href="#privacy-policy" id="privacyLink">Privacy Policy</a>
+        <a href="#help-guide" id="helpLink">Help &amp; Monetization</a>
+      </div>
+      <div id="ecosystemNote" class="sub">
+        প্রজেক্ট লিংক: Shorthand Jobpre Hub ও Privacy Policy-এর আসল URL (যেমন Blogger বা Store পেজ) থাকলে <code>ECOSYSTEM_LINKS</code> অবজেক্টে বসিয়ে দিন।
+      </div>
+    </footer>
   </div>
 
   <script>
+    const ECOSYSTEM_LINKS = {
+      jobpreUrl: "https://github.com/rubelhossain-123",
+      privacyUrl: "https://rubelhossain-123.github.io/All-Language-Translate/#privacy",
+      helpUrl: "https://rubelhossain-123.github.io/All-Language-Translate/#help"
+    };
+
     const sourceLangEl = document.getElementById("sourceLang");
     const targetLangEl = document.getElementById("targetLang");
     const toneEl = document.getElementById("toneSelect");
@@ -280,9 +393,31 @@ index.html
     const errorBoxEl = document.getElementById("errorBox");
     const detectBadgeEl = document.getElementById("detectBadge");
     const aiNoteEl = document.getElementById("aiNote");
+    const aiPanelEl = document.getElementById("aiPanel");
+    const aiMeaningEl = document.getElementById("aiMeaning");
+    const aiPronunciationEl = document.getElementById("aiPronunciation");
+    const aiExampleEl = document.getElementById("aiExample");
     const historyListEl = document.getElementById("historyList");
 
     const HISTORY_KEY = "alt_history_v1";
+
+    const WORD_GLOSSARY = {
+      "hello": "হ্যালো / নমস্কার",
+      "thank you": "ধন্যবাদ",
+      "love": "ভালোবাসা",
+      "gold": "সোনা / স্বর্ণ",
+      "country": "দেশ",
+      "student": "ছাত্র / ছাত্রী",
+      "exam": "পরীক্ষা",
+      "book": "বই",
+      "water": "পানি / জল",
+      "সোনার": "golden / স্বর্ণালী",
+      "বাংলা": "Bangla / Bengal",
+      "ভালোবাসি": "love",
+      "ধন্যবাদ": "thank you",
+      "পরীক্ষা": "exam",
+      "বই": "book"
+    };
 
     function detectLang(text) {
       if (/[\u0980-\u09FF]/.test(text)) return "bn";
@@ -301,11 +436,52 @@ index.html
         return lang === "bn" ? clean : clean.replace(/\bcan't\b/gi, "cannot");
       }
       if (tone === "student") {
-        return lang === "bn"
-          ? `সহজ অর্থ: ${clean}`
-          : `Simple meaning: ${clean}`;
+        return lang === "bn" ? `সহজ অর্থ: ${clean}` : `Simple meaning: ${clean}`;
       }
       return clean;
+    }
+
+    function buildWordBreakdown(sourceText, translatedText) {
+      const tokens = sourceText
+        .replace(/[.,!?;:"'()।]/g, " ")
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 6);
+
+      const matched = tokens
+        .map(tok => {
+          const hit = WORD_GLOSSARY[tok.toLowerCase()];
+          return hit ? `${tok} → ${hit}` : null;
+        })
+        .filter(Boolean);
+
+      if (matched.length) return matched.join(" • ");
+      return `মূল অংশ: "${sourceText.slice(0, 60)}" | অনুবাদ: "${translatedText.slice(0, 60)}"`;
+    }
+
+    function buildPronunciationHint(text, lang) {
+      if (lang === "bn") return "বাংলা লিপিতে স্বাভাবিক গতিতে পড়ুন; যুক্তবর্ণে সামান্য বিরতি দিন।";
+      if (lang === "ar") return "ডান থেকে বামে পড়ুন; স্বরচিহ্ন (হরকত) অনুযায়ী দীর্ঘ স্বর টানুন।";
+      if (lang === "hi" || lang === "ur") return "শব্দের শেষে অপ্রয়োজনীয় চাপ না দিয়ে স্বাভাবিক উচ্চারণ রাখুন।";
+      if (lang === "ja" || lang === "ko" || lang === "zh-CN") return "প্রতিটি সিলেবল সমান ছন্দে উচ্চারণ করুন (ভয়েস বাটন চেপে শুনতে পারেন)।";
+      return `সহজ উচ্চারণ গাইড: "${text.slice(0, 70)}" — 🔊 শুনুন বাটন চাপুন।`;
+    }
+
+    function buildExampleSentence(sourceText, translatedText, targetLang) {
+      const shortSrc = sourceText.slice(0, 45);
+      const shortDst = translatedText.slice(0, 45);
+      if (targetLang === "bn") {
+        return `উদাহরণ: পরীক্ষার নোট বা কথোপকথনে "${shortDst}" বাক্যটি ব্যবহার করা যায়।`;
+      }
+      return `Example: In daily conversation, you can say "${shortDst}" (মূল: "${shortSrc}").`;
+    }
+
+    function renderAiBreakdown(sourceText, translatedText, detected, target) {
+      aiPanelEl.style.display = "block";
+      aiMeaningEl.textContent = buildWordBreakdown(sourceText, translatedText);
+      aiPronunciationEl.textContent = buildPronunciationHint(translatedText, target);
+      aiExampleEl.textContent = buildExampleSentence(sourceText, translatedText, target);
+      aiNoteEl.textContent = `AI Mode (${detected} → ${target}, tone: ${toneEl.value}): অর্থ, উচ্চারণ ও উদাহরণ প্রস্তুত।`;
     }
 
     function setError(summary, details = []) {
@@ -333,9 +509,7 @@ index.html
     }
 
     async function fetchGoogleFree(text, from, to) {
-      const sl = from === "zh-CN" ? "zh-CN" : from;
-      const tl = to === "zh-CN" ? "zh-CN" : to;
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(text)}`;
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(from)}&tl=${encodeURIComponent(to)}&dt=t&q=${encodeURIComponent(text)}`;
       const res = await fetchWithTimeout(url);
       if (!res.ok) throw new Error(`Google HTTP ${res.status}`);
       const data = await res.json();
@@ -374,6 +548,7 @@ index.html
       const text = sourceTextEl.value.trim();
       clearError();
       aiNoteEl.textContent = "";
+      if (!isAiMode) aiPanelEl.style.display = "none";
 
       if (!text) {
         statusTextEl.textContent = "আগে কিছু লিখুন";
@@ -387,6 +562,7 @@ index.html
       if (detected.split("-")[0] === target.split("-")[0]) {
         targetTextEl.value = text;
         statusTextEl.textContent = "একই ভাষা নির্বাচিত";
+        if (isAiMode) renderAiBreakdown(text, text, detected, target);
         return;
       }
 
@@ -416,7 +592,7 @@ index.html
           statusTextEl.textContent = `Done (${detected} → ${target} via ${result.provider})`;
 
           if (isAiMode) {
-            aiNoteEl.textContent = `AI Mode (${result.provider}): "${text}" এর ${toneEl.value} অনুবাদ (${detected} → ${target}) প্রস্তুত।`;
+            renderAiBreakdown(text, finalText, detected, target);
           }
 
           saveHistory(detected, target, text, finalText);
@@ -428,6 +604,7 @@ index.html
       }
 
       targetTextEl.value = "";
+      aiPanelEl.style.display = "none";
       setError(
         "সব অনুবাদ API ব্যর্থ হয়েছে (CORS, Rate Limit বা Network ব্লক থাকতে পারে)। মূল লেখা অনুবাদ হিসেবে দেখানো হয়নি।",
         failures
@@ -457,6 +634,10 @@ index.html
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
+
+    document.getElementById("jobpreLink").href = ECOSYSTEM_LINKS.jobpreUrl;
+    document.getElementById("privacyLink").href = ECOSYSTEM_LINKS.privacyUrl;
+    document.getElementById("helpLink").href = ECOSYSTEM_LINKS.helpUrl;
 
     document.getElementById("translateBtn").addEventListener("click", () => runTranslate(false));
     document.getElementById("aiModeBtn").addEventListener("click", () => runTranslate(true));
@@ -497,6 +678,7 @@ index.html
       sourceTextEl.value = "";
       targetTextEl.value = "";
       aiNoteEl.textContent = "";
+      aiPanelEl.style.display = "none";
       clearError();
       statusTextEl.textContent = "Cleared";
     });
