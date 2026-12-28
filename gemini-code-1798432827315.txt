@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://rubelhossain.github.io/all-language-translate/sitemap.xml
